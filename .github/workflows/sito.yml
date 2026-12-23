@@ -27,6 +27,8 @@ jobs:
           git commit -m "Nuovi video dal canale"
           git push
           echo "nuovi=si" >> "$GITHUB_OUTPUT"
+      # Ogni versione ha indirizzi nuovi: niente pagina nuova con script vecchi rimasti nel browser.
+      - run: sed -i -E "s/(src|href)=\"([^\":]+\.(js|css))\"/\1=\"\2?v=$(git rev-parse --short HEAD)\"/" index.html
       - if: github.event_name != 'schedule' || steps.salva.outputs.nuovi
         uses: actions/upload-pages-artifact@v3
         with: { path: . }

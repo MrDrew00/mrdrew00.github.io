@@ -8,13 +8,12 @@ const memoria = {
 
 /* Video: ogni scheda è un vero link a YouTube, aperto nel lettore interno quando si può */
 function scheda(v, subito) {
-  const corto = v.corto;
   const a = document.createElement('a');
   a.className = 'video';
-  a.href = `https://www.youtube.com/${corto ? 'shorts/' : 'watch?v='}${v.id}`;
+  a.href = `https://www.youtube.com/watch?v=${v.id}`;
   a.target = '_blank'; a.rel = 'noopener';
   const foto = document.createElement('div'); foto.className = 'foto';
-  const img = new Image(corto ? 1080 : 1280, corto ? 1920 : 720);
+  const img = new Image(1280, 720);
   img.alt = ''; img.loading = subito ? 'eager' : 'lazy';
   img.onerror = () => { img.onerror = null; img.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; };
   img.src = v.img;
@@ -23,17 +22,16 @@ function scheda(v, subito) {
   a.addEventListener('click', e => {
     // Da file:// YouTube rifiuta il lettore incorporato: lì si segue il link.
     if (e.ctrlKey || e.metaKey || e.shiftKey || location.protocol === 'file:') return;
-    e.preventDefault(); apri(v, corto, a.href);
+    e.preventDefault(); apri(v, a.href);
   });
   return a;
 }
 const lettore = $('#lettore');
-function apri(v, corto, href) {
+function apri(v, href) {
   const f = document.createElement('iframe');
   f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
   f.title = v.titolo; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-  lettore.classList.toggle('alto', !!corto);
   lettore.querySelector('div').replaceChildren(f);
   lettore.querySelector('a').href = href;
   lettore.showModal();
@@ -41,11 +39,10 @@ function apri(v, corto, href) {
 lettore.addEventListener('close', () => lettore.querySelector('div').replaceChildren());
 lettore.addEventListener('click', e => { if (e.target === lettore) lettore.close(); });
 
-// VIDEO è in ordine di data, dal più nuovo: lo tiene aggiornato aggiorna.mjs
+// Gli Shorts restano nell'elenco (corto) ma non si mostrano. VIDEO è in ordine di data, dal più nuovo: lo tiene aggiornato aggiorna.mjs
 const lunghi = VIDEO.filter(v => !v.corto), drewcraft = lunghi.filter(v => v.ep).sort((a, b) => a.ep - b.ep);
 $('#v-ultimo').append(scheda(lunghi[0]));
 $('#v-sfide').append(...lunghi.filter(v => !v.ep && v !== lunghi[0]).slice(0, 6).map(v => scheda(v)));
-$('#v-shorts').append(...VIDEO.filter(v => v.corto).slice(0, 8).map(v => scheda(v)));
 
 const episodi = drewcraft.map(v => {
   const b = document.createElement('button'); b.type = 'button';
@@ -62,9 +59,6 @@ function scegli(v, b) {
 $('#episodi').append(...episodi);
 scegli(drewcraft.at(-1), episodi.at(-1));
 $('#episodi').scrollTop = 1e6;
-
-document.querySelectorAll('.frecce button').forEach(b => b.addEventListener('click', () =>
-  $('#v-shorts').scrollBy({ left: b.dataset.dir * $('#v-shorts').clientWidth * .7, behavior: calmo ? 'auto' : 'smooth' })));
 
 if (!calmo && matchMedia('(hover:hover)').matches) {
   const box = $('.ultimo'), foto = $('.ultimo .foto');
