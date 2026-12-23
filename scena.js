@@ -55,7 +55,11 @@ try {
   img.onload = () => {
     const c2 = document.createElement('canvas'); c2.width = c2.height = 64;
     const x2 = c2.getContext('2d'); x2.drawImage(img, 0, 0); const dati = x2.getImageData(0, 0, 64, 64).data;
-    const mappa = new T.CanvasTexture(c2); mappa.magFilter = T.NearestFilter; mappa.minFilter = T.NearestFilter; mappa.generateMipmaps = false; mappa.colorSpace = T.SRGBColorSpace;
+    const trama = c => { const m = new T.CanvasTexture(c); m.magFilter = m.minFilter = T.NearestFilter; m.generateMipmaps = false; m.colorSpace = T.SRGBColorSpace; return m; };
+    // Gli occhi stanno su piani propri: sulla testa si coprono col nero accanto, o il bianco spunta ai bordi da vicino.
+    const c3 = document.createElement('canvas'); c3.width = c3.height = 64; const x3 = c3.getContext('2d'); x3.drawImage(img, 0, 0);
+    for (const x of [9, 13]) x3.drawImage(img, x, 11, 2, 1, x, 12, 2, 1);
+    const mappa = trama(c3), mappaOcchi = trama(c2);
     const mBase = new T.MeshLambertMaterial({ map: mappa }), mRilievo = new T.MeshLambertMaterial();
     const uv = (geo, faccia, x, y, w, h) => { const a = geo.attributes.uv, o = faccia * 4, U = v => v / 64, V = v => 1 - v / 64; a.setXY(o, U(x), V(y)); a.setXY(o + 1, U(x + w), V(y)); a.setXY(o + 2, U(x), V(y + h)); a.setXY(o + 3, U(x + w), V(y + h)); };
     // Ordine facce di BoxGeometry: +x, -x, +y, -y, +z, -z
@@ -84,8 +88,8 @@ try {
     parte(drew, 4, 12, 4, [0, 16], [0, 32], -2, -18); parte(drew, 4, 12, 4, [16, 48], [0, 48], 2, -18);
     for (const [s, x] of [[-1, 9], [1, 13]]) {
       const geo = new T.PlaneGeometry(2, 1); uv(geo, 0, x, 12, 2, 1);
-      const o = new T.Mesh(geo, new T.MeshBasicMaterial({ map: mappa, color: new T.Color(1.3, 1.3, 1.3), toneMapped: false })); o.position.set(s * 2, 3.5, 4.02);
-      const v = new T.Mesh(new T.PlaneGeometry(2, 1), velo); v.position.set(s * 2, 3.5, 4.03); testa.add(o, v); occhi.push(v);
+      const o = new T.Mesh(geo, new T.MeshBasicMaterial({ map: mappaOcchi, color: new T.Color(1.3, 1.3, 1.3), toneMapped: false })); o.position.set(s * 2, 3.5, 4.02);
+      const v = new T.Mesh(geo, velo); v.position.copy(o.position); v.renderOrder = 1; testa.add(o, v); occhi.push(v);
     }
     pronto = true; riparti();
   };
