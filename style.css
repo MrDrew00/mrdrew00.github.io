@@ -31,7 +31,7 @@ nav{display:flex;gap:clamp(14px,2.4vw,34px)}nav a{text-decoration:none;font-weig
 .intro h1{font:800 clamp(2.6rem,8vw,9rem)/1 Unbounded,sans-serif;letter-spacing:-.04em;margin:0 0 .28em -.04em}
 .intro p{font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.3;font-weight:600;max-width:25ch;text-shadow:0 2px 14px #000}
 .azioni{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.no3d .hero{height:auto}.no3d .ultimo{margin-top:0}.no3d :is(.scorri,.viaggio){display:none}.no3d .fermo{position:relative;background:var(--scuro)}.no3d #scena{display:none}
+.no3d .hero{height:auto}.no3d .canali{margin-top:0}.no3d :is(.scorri,.viaggio){display:none}.no3d .fermo{position:relative;background:var(--scuro)}.no3d #scena{display:none}
 .no3d .riserva{display:block;position:absolute;right:0;bottom:0;height:100%;width:auto}
 
 
@@ -48,7 +48,8 @@ section{position:relative}
 @media(hover:hover){.video img{filter:grayscale(.85) contrast(1.1) brightness(.8)}.video:is(:hover,:focus-visible) img,.ultimo .video img,.serie .video img{filter:none}.video:hover img{transform:scale(1.045)}}
 
 /* Sale sopra l’apertura appena l’occhio ha riempito lo schermo: niente schermate vuote */
-.ultimo{margin-top:-80vh;z-index:1;background:var(--rosso);padding:clamp(76px,6.5vw,100px) 0 clamp(64px,8vw,120px)}
+.canali{margin-top:-80vh;z-index:1;background:var(--rosso)}
+.ultimo{background:var(--rosso);padding:clamp(76px,6.5vw,100px) 0 clamp(64px,8vw,120px)}
 .ultimo .video{margin-inline:var(--lato);perspective:1400px}
 .ultimo .foto{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;box-shadow:0 40px 80px -30px #3a0004}
 .ultimo .foto::after{width:96px;height:96px;left:24px;bottom:24px;background-color:var(--nero)}
@@ -87,13 +88,16 @@ section{position:relative}
 .acceso #sguardo::before,.acceso #sguardo::after{opacity:1}
 .parole{padding-block:clamp(48px,8vw,110px)}.parole h2{font-size:clamp(1.75rem,3.7vw,3.5rem)}.parole p{font-size:clamp(1.12rem,1.5vw,1.35rem);max-width:36ch;margin-top:22px}.parole .btn{margin-top:32px}
 
-.canali{display:grid}
-.canali a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,44px);padding:clamp(22px,3.2vw,46px) var(--lato);text-decoration:none;background:linear-gradient(var(--rosso),var(--rosso)) left/0 100% no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1),padding .45s cubic-bezier(.2,.8,.2,1)}
-.canali svg{width:clamp(34px,5vw,72px);fill:currentColor}
-.canali b{font-size:clamp(1.6rem,4.8vw,4.4rem);font-family:Unbounded,sans-serif;line-height:1;font-weight:700;letter-spacing:-.045em}
+.canali .testa{background:var(--rosso);margin:0;padding-block:clamp(76px,6.5vw,100px) clamp(8px,1.5vw,20px)}
+.canali a{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:clamp(16px,2.6vw,40px);padding:clamp(20px,2.4vw,36px) var(--lato);text-decoration:none;background:linear-gradient(var(--rosso),var(--rosso)) left/0 100% no-repeat var(--nero);transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.canali svg{width:clamp(34px,4vw,60px);fill:currentColor}
+.canali b{font-family:Unbounded,sans-serif;line-height:1;font-weight:700;letter-spacing:-.045em;font-size:clamp(1.5rem,3.7vw,3.4rem)}
 .canali span{font-size:1.1rem;font-weight:600}
-.canali .grande{background-size:100% 100%;padding-block:clamp(48px,8vw,120px)}.canali .grande svg{width:clamp(48px,10vw,150px)}.canali .grande b{font-size:clamp(2.4rem,8.6vw,8rem)}
-.canali a:hover,.canali a:focus-visible{background-size:100% 100%;padding-left:calc(var(--lato) + 24px)}.canali a:focus-visible{outline-offset:-6px}
+.canali em{font-style:normal;font-weight:750;font-size:1.06rem;display:grid;place-items:center;min-width:132px;min-height:54px;padding:0 26px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--osso);transition:background .2s,color .2s}
+.canali a:hover em,.canali a:focus-visible em,.canali .grande em{background:var(--osso);color:var(--nero);box-shadow:none}
+.canali .grande{background:var(--rosso);padding-block:clamp(26px,4vw,60px) clamp(44px,5vw,80px)}.canali .grande svg{width:clamp(52px,8vw,124px)}.canali .grande b{font-size:clamp(2.1rem,7vw,6.6rem)}
+.canali .grande em{min-height:72px;padding:0 42px;font-size:clamp(1.15rem,1.7vw,1.5rem)}
+.canali a:hover,.canali a:focus-visible{background-size:100% 100%}.canali a:focus-visible{outline-offset:-6px}
 
 .segreti{padding:clamp(80px,10vw,150px) 0 clamp(60px,8vw,110px);background:#160205}
 #portale{list-style:none;margin:0;padding:0 var(--lato);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
@@ -118,7 +122,7 @@ dialog iframe{border-radius:18px;display:block;width:100%;aspect-ratio:16/9;bord
 @keyframes apri{from{clip-path:inset(22% 12% 0 12%)}to{clip-path:inset(0)}}
 @keyframes sali{from{translate:0 36px}to{translate:0}}
 @keyframes botto{0%,100%{translate:0}20%{translate:-14px 8px}40%{translate:12px -10px}60%{translate:-8px -6px}80%{translate:6px 5px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero{height:100svh}.ultimo{margin-top:0}.scorri{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hero{height:100svh}.canali{margin-top:0}.scorri{display:none!important}}
 
 @media(max-width:760px){
   nav{display:none}
@@ -128,14 +132,12 @@ dialog iframe{border-radius:18px;display:block;width:100%;aspect-ratio:16/9;bord
   .serie,.storia{grid-template-columns:minmax(0,1fr);padding-right:0}
   .parole{padding:56px var(--lato) 0;order:-1}
   .punti{gap:14px;font-size:.82rem}.punti b{font-size:1.1rem}
-  .canali a:not(.grande){grid-template-columns:auto 1fr}.canali a:not(.grande) span{grid-column:2}
-  .canali .grande{grid-template-columns:auto 1fr}.canali .grande span{grid-column:1/-1}
   #portale{grid-template-columns:repeat(2,minmax(0,1fr))}
   .azioni .btn{flex:1 1 200px}
 }
 /* Zero sbarrato come nel nome in gioco: senza, in Unbounded sembra una O */
 .zero{position:relative;display:inline-block}.zero::after{content:"";position:absolute;left:47%;top:50%;width:.12em;height:.42em;background:currentColor;border-radius:1em;transform:translate(-50%,-50%) rotate(38deg)}
-#canali,#storia{scroll-margin-top:64px}
+#storia{scroll-margin-top:64px}
 @media(max-width:760px){.intro::before{content:"";position:absolute;z-index:-1;inset:-90px calc(var(--lato)*-1) -64px;background:linear-gradient(#0a040500,#0a0405e0 45%)}.intro{z-index:1}}
 
 /* Invito a entrare nell'occhio */
@@ -147,3 +149,5 @@ dialog iframe{border-radius:18px;display:block;width:100%;aspect-ratio:16/9;bord
 @media(max-width:760px){.scorri{margin-inline:auto;background:none;color:var(--osso);min-height:48px}}
 .episodi{max-height:min(620px,80vh);overflow-y:auto}
 .viaggio{text-shadow:0 0 6px #000,0 2px 26px #000,0 0 50px #000}@media(max-width:760px){.viaggio{bottom:6vh;text-wrap:balance;font-size:1.5rem}}
+@media(max-width:1000px){.canali a{grid-template-columns:auto 1fr auto}.canali span{grid-column:1/3;grid-row:2;margin-top:-6px}.canali em{grid-column:3;grid-row:1/3}}
+@media(max-width:760px){.canali em{min-width:104px;min-height:48px;padding:0 18px}.canali .grande{grid-template-columns:auto 1fr}.canali .grande span{grid-column:1/-1}.canali .grande em{grid-column:1/-1;grid-row:3;min-height:62px}}

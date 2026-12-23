@@ -138,7 +138,7 @@ try {
   function scorri() {
     if (calmo) return;
     // Il rosso riempie lo schermo verso p = 0,8: lo zoom si chiude mentre sale la sezione dopo, senza vuoti.
-    meta = Math.min(1, Math.max(0, scrollY / (($('#ultimo').offsetTop - innerHeight) * 1.1)));
+    meta = Math.min(1, Math.max(0, scrollY / (($('#canali').offsetTop - innerHeight) * 1.1)));
   }
   function onda(x, y) { inQuadro(x, y, u.c.value); u.onda.value = 0; if (calmo) riparti(); }
   addEventListener('scroll', scorri, { passive: true }); scorri();
