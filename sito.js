@@ -75,9 +75,13 @@ modulo.addEventListener('submit', async e => {
   const b = modulo.querySelector('button'); b.disabled = true; esito.textContent = 'Invio in corso…';
   try {
     const r = await fetch(modulo.action, { method: 'POST', body: new FormData(modulo), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
-    if (!r.ok || !(await r.json()).success) throw 0;
+    if (!r.ok) throw r.status;
     modulo.reset(); esito.textContent = 'Messaggio inviato, grazie!';
-  } catch { esito.textContent = 'Non sono riuscito a inviarlo. Il tuo testo è ancora qui: riprova tra poco.'; }
+  } catch (err) {
+    esito.textContent = err === 429 ? 'Hai mandato troppi messaggi di fila. Aspetta un minuto e riprova: il testo è ancora qui.'
+      : err === 400 ? 'Controlla che l’email sia giusta e che il messaggio non sia vuoto.'
+      : `Non sono riuscito a inviarlo (${typeof err === 'number' ? 'errore ' + err : 'il servizio non è raggiungibile da questa connessione'}). Il testo è ancora qui: riprova tra poco.`;
+  }
   b.disabled = false;
 });
 

@@ -99,8 +99,8 @@
   <div><h2>Contattami</h2><p>Un’idea per un video, una sfida, una collaborazione: scrivimi. Metti la tua email, così posso risponderti.</p></div>
   <form id="modulo" action="https://mrdrew0-messaggi.mrdrew0.workers.dev" method="post">
     <input type="checkbox" name="botcheck" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label>La tua email<input type="email" name="email" required maxlength="120" autocomplete="email" placeholder="nome@esempio.it"></label>
-    <label>Il tuo messaggio<textarea name="message" required minlength="5" maxlength="3000" rows="6"></textarea></label>
+    <label>La tua email<input type="email" name="email" required maxlength="120" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Scrivi l’email completa, per esempio nome@gmail.com" autocomplete="email" placeholder="nome@esempio.it"></label>
+    <label>Il tuo messaggio<textarea name="message" required maxlength="3000" rows="6"></textarea></label>
     <button class="btn chiaro">Invia il messaggio</button>
     <p id="esito" role="status"></p>
     <small>Email e messaggio mi arrivano in privato su Telegram.</small>

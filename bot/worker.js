@@ -10,7 +10,7 @@ export default {
     let d; try { d = await req.formData(); } catch { return rispondi(400, false); }
     if (d.get('botcheck')) return rispondi(200, true); // casella invisibile: la spunta solo un robot
     const email = String(d.get('email') ?? '').trim(), testo = String(d.get('message') ?? '').trim();
-    if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || testo.length < 5 || testo.length > 3500) return rispondi(400, false);
+    if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !testo || testo.length > 3500) return rispondi(400, false);
     try {
       const r = await fetch(`https://api.telegram.org/bot${env.TOKEN}/sendMessage`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
