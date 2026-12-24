@@ -1,0 +1,8 @@
+name = "mrdrew0-messaggi"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

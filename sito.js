@@ -68,6 +68,19 @@ if (!calmo && matchMedia('(hover:hover)').matches) {
   });
 }
 
+/* Contattami: il messaggio resta nel modulo finché l'invio non è confermato */
+const modulo = $('#modulo'), esito = $('#esito');
+modulo.addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = modulo.querySelector('button'); b.disabled = true; esito.textContent = 'Invio in corso…';
+  try {
+    const r = await fetch(modulo.action, { method: 'POST', body: new FormData(modulo), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+    if (!r.ok || !(await r.json()).success) throw 0;
+    modulo.reset(); esito.textContent = 'Messaggio inviato, grazie!';
+  } catch { esito.textContent = 'Non sono riuscito a inviarlo. Il tuo testo è ancora qui: riprova tra poco.'; }
+  b.disabled = false;
+});
+
 /* Segreti */
 const trovati = new Set(memoria.leggi('segreti', []));
 let timer;
@@ -97,7 +110,7 @@ function botto() {
 }
 let scritto = '', colpi = [];
 addEventListener('keydown', e => {
-  if (e.key.length !== 1) return;
+  if (e.key.length !== 1 || e.target.closest?.('form')) return;
   scritto = (scritto + e.key.toLowerCase()).slice(-4);
   if (scritto === 'drew') botto();
 });

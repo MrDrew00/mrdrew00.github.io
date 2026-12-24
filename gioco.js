@@ -100,7 +100,7 @@
     if (stato !== 'pausa') return gioca();
     stato = 'corre'; via.hidden = true; ultimo = performance.now(); schermo.focus({ preventScroll: true }); raf = requestAnimationFrame(ciclo);
   });
-  const tasto = e => ['Space', 'ArrowUp', 'KeyW'].includes(e.code);
+  const tasto = e => !e.target.closest?.('form') && ['Space', 'ArrowUp', 'KeyW'].includes(e.code);
   addEventListener('keydown', e => {
     if (stato !== 'corre') return;
     if (e.code === 'Escape') return pausa();

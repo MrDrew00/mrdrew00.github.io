@@ -17,7 +17,7 @@
 <header>
   <a class="nome" id="nome" href="#inizio">Mr_Drew<span class="zero">0</span></a>
   <nav aria-label="Sezioni">
-    <a href="#canali">Canali</a><a href="#ultimo">Video</a><a href="#drewcraft">DrewCraft</a><a href="#gioco">Gioco</a>
+    <a href="#canali">Canali</a><a href="#ultimo">Video</a><a href="#drewcraft">DrewCraft</a><a href="#gioco">Gioco</a><a href="#contatti">Contattami</a>
   </nav>
   <a class="btn piccolo" href="https://www.youtube.com/@Mr_Drew0?sub_confirmation=1" target="_blank" rel="noopener">Iscriviti</a>
 </header>
@@ -94,10 +94,23 @@
     <li data-s="undici"><i></i><span>Nel Nether me ne servono 11, in una corsa sola.</span></li>
   </ol>
 </section>
+
+<section class="contatti" id="contatti">
+  <div><h2>Contattami</h2><p>Un’idea per un video, una sfida, una collaborazione: scrivimi. Metti la tua email, così posso risponderti.</p></div>
+  <form id="modulo" action="https://mrdrew0-messaggi.mrdrew0.workers.dev" method="post">
+    <input type="checkbox" name="botcheck" class="trappola" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>La tua email<input type="email" name="email" required maxlength="120" autocomplete="email" placeholder="nome@esempio.it"></label>
+    <label>Il tuo messaggio<textarea name="message" required minlength="5" maxlength="3000" rows="6"></textarea></label>
+    <button class="btn chiaro">Invia il messaggio</button>
+    <p id="esito" role="status"></p>
+    <small>Email e messaggio mi arrivano in privato su Telegram.</small>
+  </form>
+</section>
 </main>
 
 <footer>
   <p>© 2026 Mr_Drew0. Non è un prodotto ufficiale Minecraft e non è approvato da Mojang o Microsoft.</p>
+  <a href="#contatti">Contattami</a>
   <a href="#inizio">Torna su</a>
 </footer>
 
