@@ -1,5 +1,6 @@
 // Scritto da aggiorna.mjs. I titoli si possono correggere a mano: non vengono sovrascritti.
 const VIDEO = [
+  {"id":"KDid0sSeJug","titolo":"Volevi essere uno dei primi fan di LolloLacustre?","data":"2026-12-26T08:00:28+00:00","corto":true,"img":"img/s_KDid0sSeJug.jpg"},
   {"id":"NizmfgYGAbk","titolo":"I villager sono il mob più odiato di Minecraft?","data":"2026-12-24T15:00:30+00:00","corto":true,"img":"img/s_NizmfgYGAbk.jpg"},
   {"id":"ZDVvBgaN9AM","titolo":"Ho rubato l'albero di Natale mentre dormiva","data":"2026-12-23T18:00:08+00:00","corto":true,"img":"img/s_ZDVvBgaN9AM.webp"},
   {"id":"mAKK6P9Ej3E","titolo":"Ho rubato a dei bambini su Minecraft","data":"2026-12-23T15:00:19+00:00","img":"img/mAKK6P9Ej3E.webp"},
