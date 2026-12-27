@@ -1,5 +1,6 @@
 // Scritto da aggiorna.mjs. I titoli si possono correggere a mano: non vengono sovrascritti.
 const VIDEO = [
+  {"id":"X2qkIivhjio","titolo":"Il mio sogno è fare lo youtuber di Minecraft","data":"2026-12-27T13:43:11+00:00","corto":true,"img":"img/s_X2qkIivhjio.jpg"},
   {"id":"abKB32JzTDE","titolo":"È Babbo Natale... ma cattivo","data":"2026-12-26T17:00:05+00:00","corto":true,"img":"img/s_abKB32JzTDE.jpg"},
   {"id":"1Gs-tz-hZ4A","titolo":"Il Grinch contro la polizia su Minecraft","data":"2026-12-26T15:00:06+00:00","corto":true,"img":"img/s_1Gs-tz-hZ4A.jpg"},
   {"id":"qHHpXJ0jEx4","titolo":"Babbo Natale ci dà la caccia su Minecraft","data":"2026-12-26T14:00:00+00:00","img":"img/qHHpXJ0jEx4.jpg"},
