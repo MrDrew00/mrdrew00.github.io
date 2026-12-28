@@ -1,5 +1,6 @@
 // Scritto da aggiorna.mjs. I titoli si possono correggere a mano: non vengono sovrascritti.
 const VIDEO = [
+  {"id":"8IdvovsKe80","titolo":"Ho sfidato l'ender dragon per la prima volta","data":"2026-12-28T16:00:11+00:00","ep":7,"img":"img/8IdvovsKe80.jpg"},
   {"id":"pnIy9lWqqEM","titolo":"Babbo Natale mi sta inseguendo su Minecraft","data":"2026-12-28T09:00:28+00:00","corto":true,"img":"img/s_pnIy9lWqqEM.jpg"},
   {"id":"7TeZBste7ZM","titolo":"Mi inseguono i biscottini?!","data":"2026-12-27T15:00:04+00:00","corto":true,"img":"img/s_7TeZBste7ZM.jpg"},
   {"id":"X2qkIivhjio","titolo":"Il mio sogno è fare lo youtuber di Minecraft","data":"2026-12-27T13:43:11+00:00","corto":true,"img":"img/s_X2qkIivhjio.jpg"},
