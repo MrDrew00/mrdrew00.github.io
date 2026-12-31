@@ -1,5 +1,6 @@
 // Scritto da aggiorna.mjs. I titoli si possono correggere a mano: non vengono sovrascritti.
 const VIDEO = [
+  {"id":"uzGa-Uwopl0","titolo":"Da quanti anni giocate a Minecraft?","data":"2026-12-31T09:00:27+00:00","corto":true,"img":"img/s_uzGa-Uwopl0.jpg"},
   {"id":"ZTnSL_lPSGs","titolo":"La mia prima volta contro l'Ender Dragon","data":"2026-12-30T17:00:26+00:00","corto":true,"img":"img/s_ZTnSL_lPSGs.jpg"},
   {"id":"dHsFoO6XzVo","titolo":"Sono diventato un maranza su Minecraft. Ep 2 rovino il Natale","data":"2026-12-30T15:00:28+00:00","img":"img/dHsFoO6XzVo.jpg"},
   {"id":"mvRFMXtfDvk","titolo":"Ho sconfitto l'ender dragon","data":"2026-12-29T17:00:23+00:00","corto":true,"img":"img/s_mvRFMXtfDvk.jpg"},
